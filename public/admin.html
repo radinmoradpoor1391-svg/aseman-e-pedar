@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مدیریت | آسمان پدر</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/Vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- ======================== LOGIN ======================== -->
+  <div class="login-wrap" id="loginView">
+    <form class="login-card" id="loginForm" novalidate>
+      <svg class="login-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.7 5.6 4.4 9.4 10 10.5-5.6 1.1-9.3 4.9-10 10.5-.7-5.6-4.4-9.4-10-10.5 5.6-1.1 9.3-4.9 10-10.5Z"/></svg>
+      <h1>ورود مدیر</h1>
+      <p class="login-sub">آسمان پدر — پنل بررسی پیام‌ها</p>
+      <label for="pwInput">رمز عبور</label>
+      <input id="pwInput" type="password" autocomplete="current-password" required>
+      <p class="login-err" id="loginErr" role="alert" hidden></p>
+      <button class="btn-gold" type="submit" id="loginBtn">ورود</button>
+      <a class="back-link" href="/">← بازگشت به آسمان</a>
+    </form>
+  </div>
+
+  <!-- ======================= DASHBOARD ======================= -->
+  <div class="dash" id="dashView" hidden>
+    <header class="dash-head">
+      <div class="dash-brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.7 5.6 4.4 9.4 10 10.5-5.6 1.1-9.3 4.9-10 10.5-.7-5.6-4.4-9.4-10-10.5 5.6-1.1 9.3-4.9 10-10.5Z"/></svg>
+        <span>آسمان پدر — مدیریت</span>
+      </div>
+      <div class="dash-actions">
+        <button class="btn-ghost" id="pushBtn" type="button" hidden>فعال‌سازی اعلان‌های مرورگر</button>
+        <span class="push-status" id="pushStatus" role="status" aria-live="polite" hidden></span>
+        <button class="btn-ghost" id="refreshBtn" type="button">تازه‌سازی</button>
+        <button class="btn-ghost" id="logoutBtn" type="button">خروج</button>
+      </div>
+    </header>
+
+    <main class="dash-main">
+      <section class="stats" id="statsRow" aria-label="آمار"></section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="وضعیت پیام‌ها">
+            <button class="tab active" data-status="all" role="tab" aria-selected="true" type="button">همه</button>
+            <button class="tab" data-status="pending" role="tab" aria-selected="false" type="button">در انتظار</button>
+            <button class="tab" data-status="approved" role="tab" aria-selected="false" type="button">انتشار یافته</button>
+            <button class="tab" data-status="rejected" role="tab" aria-selected="false" type="button">حذف شده از آسمان</button>
+          </div>
+          <div class="search-wrap">
+            <input type="search" id="adminSearch" placeholder="جستجو در پیام‌ها..." aria-label="جستجو در پیام‌ها" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="list" id="adminList" aria-live="polite"></div>
+
+        <div class="pager" id="pager" hidden>
+          <button class="btn-ghost btn-sm" id="prevBtn" type="button">قبلی</button>
+          <span class="page-info" id="pageInfo"></span>
+          <button class="btn-ghost btn-sm" id="nextBtn" type="button">بعدی</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

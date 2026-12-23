@@ -1,0 +1,21 @@
+{
+  "name": "aseman-e-pedar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "آسمان پدر — Every message is a star. A premium, lightweight, zero-dependency Node.js experience.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "generate:assets": "node scripts/generate-assets.js",
+    "test": "node scripts/test-api.js",
+    "test:push": "node scripts/test-push.js",
+    "test:ratelimit": "node scripts/test-ratelimit.js",
+    "seed:demo": "node scripts/seed-qa.js",
+    "wipe:demo": "node scripts/seed-qa.js --wipe"
+  },
+  "license": "MIT"
+}
