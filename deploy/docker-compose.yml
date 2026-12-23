@@ -1,0 +1,33 @@
+services:
+  aseman-pedar:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: aseman-pedar
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - HOST=0.0.0.0
+      - PORT=3050
+      - TRUST_PROXY=true
+      - DATA_DIR=/app/data
+      - PUBLIC_URL=https://baba.radinmoradpoor.ir
+      # Generate with: node -e "const{scryptSync,randomBytes}=require('crypto');const s=randomBytes(16);console.log('scrypt$$16384$$8$$1$$'+s.toString('base64')+'$$'+scryptSync('YOUR_PASSWORD',s,64,{N:16384,r:8,p:1}).toString('base64'))"
+      - ADMIN_PASSWORD_HASH=${ADMIN_PASSWORD_HASH}
+    volumes:
+      - aseman-data:/app/data
+    networks:
+      - web
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3050/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  aseman-data:
+
+networks:
+  web:
+    external: true
